@@ -1,0 +1,483 @@
+@import "tailwindcss";
+
+/* Colours come from src/config/palettes.ts. Sizes and shapes are set here. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-egg: var(--c-egg);
+  --color-egg-light: var(--c-egg-light);
+  --color-iron: var(--c-iron);
+  --color-door: var(--c-door);
+  --color-door-dark: var(--c-door-dark);
+  --color-tub: var(--c-tub);
+  --color-mist: var(--c-mist);
+  --font-sans: var(--font-body), "Avenir Next", "Segoe UI", sans-serif;
+  --font-house: var(--font-display), "Cooper Black", Georgia, serif;
+}
+
+@theme {
+  /* Where the row of links gives way to the Menu button, and where the columns stack. */
+  --breakpoint-nav: 67.5625rem;
+  --breakpoint-wide: 60.0625rem;
+
+  /* Page edges, and the space above and below a section. */
+  --spacing-gutter: clamp(20px, 4.4vw, 72px);
+  --spacing-gap: clamp(46px, 7.9vw, 136px);
+
+  /* Big: opens a page or a section in one plain sentence. */
+  --text-hall: clamp(56px, 8vw, 150px);
+  --text-hall--line-height: 0.95;
+  --text-title: clamp(46px, 7.4vw, 124px);
+  --text-title--line-height: 1;
+  --text-close: clamp(48px, 8vw, 130px);
+  --text-close--line-height: 0.98;
+  --text-section: clamp(42px, 5.4vw, 92px);
+  --text-section--line-height: 1.01;
+  --text-board: clamp(42px, 4.7vw, 82px);
+  --text-board--line-height: 1.04;
+  --text-scene: clamp(36px, 3.9vw, 66px);
+  --text-scene--line-height: 1.04;
+
+  /* Personal: what people would hate to lose, and names. */
+  --text-keep: clamp(30px, 3vw, 50px);
+  --text-keep--line-height: 1.1;
+  --text-ask: clamp(30px, 2.9vw, 46px);
+  --text-ask--line-height: 1.1;
+  --text-note: 30px;
+  --text-note--line-height: 1.12;
+
+  /* Plain: everything to read. */
+  --text-lead: clamp(21px, 1.75vw, 27px);
+  --text-lead--line-height: 1.36;
+  --text-body: 20px;
+  --text-body--line-height: 1.45;
+  --text-fine: 18px;
+  --text-fine--line-height: 1.45;
+}
+
+:root {
+  /* The house number at full size, and the height of the plate it sits on. */
+  --n: min(15.5vw, 26svh, 300px);
+  --plate: calc(var(--n) * 1.03 + 40px);
+  --big-name: clamp(100px, 10.6vw, 200px);
+}
+@media (width < 961px) {
+  :root {
+    --n: min(30vw, 190px);
+    --big-name: min(17.4vw, 130px);
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-iron);
+    color: var(--color-iron);
+  }
+  body {
+    background: #ffffff;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+/* The house lettering: heavy and soft at the corners, like cast-iron numbers. */
+@utility house {
+  font-family: var(--font-house);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Corners are eased, like a painted door. */
+@utility btn {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 17px 26px 18px;
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.15;
+  text-align: center;
+  transition: background-color 200ms;
+}
+@utility btn-door {
+  @apply btn;
+  background: var(--color-door);
+  color: #ffffff;
+  outline-color: var(--color-iron);
+  &:hover {
+    background: var(--color-door-dark);
+  }
+}
+/* For dark and pink boards. */
+@utility btn-egg {
+  @apply btn;
+  background: var(--color-egg);
+  color: var(--color-iron);
+  outline-color: #ffffff;
+  &:hover {
+    background: var(--color-egg-light);
+  }
+}
+@utility pick {
+  border: 2px solid var(--color-iron);
+  border-radius: 6px;
+  background: #ffffff;
+  min-height: 50px;
+  padding: 11px 18px 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color 200ms,
+    color 200ms;
+  &:hover {
+    background: var(--color-mist);
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-iron);
+    color: #ffffff;
+  }
+}
+@utility link {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  &:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  border: 2px solid var(--color-iron);
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 12px 18px;
+  font-size: 21px;
+  &[aria-invalid="true"] {
+    border-color: var(--color-door);
+    box-shadow: 0 0 0 2px var(--color-door);
+  }
+}
+
+/* The number plate. It is sticky, so it stays put while the rooms go by behind it. */
+.plate {
+  display: flow-root;
+  position: sticky;
+  top: 0;
+  width: max-content;
+  min-width: 50%;
+  max-width: 100%;
+  height: var(--plate);
+  padding: 0 clamp(18px, 2vw, 32px) 0 var(--spacing-gutter);
+  background: var(--color-egg);
+  pointer-events: auto;
+  transition: min-width 500ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.plate[data-free] {
+  min-width: 0;
+}
+@media (width < 961px) {
+  .plate:not([data-free]) {
+    min-width: 100%;
+  }
+}
+/* A real text box, dressed as the number on the house. */
+.number {
+  display: block;
+  max-width: 100%;
+  height: calc(var(--n) * 1.12);
+  margin-top: calc(var(--n) * -0.09);
+  font-family: var(--font-house);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--color-iron);
+  caret-color: var(--color-door);
+  cursor: text;
+}
+.number:focus-visible {
+  outline: none;
+}
+.number::placeholder {
+  color: var(--color-iron);
+  opacity: 0.35;
+}
+.number-label {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  font-weight: 500;
+  font-size: min(18px, 4.9vw);
+  line-height: 28px;
+  cursor: text;
+}
+.number:focus + .number-label {
+  text-decoration: underline 4px var(--color-door);
+  text-underline-offset: 5px;
+}
+.number[aria-invalid="true"] + .number-label {
+  font-weight: 700;
+  text-decoration: underline 4px var(--color-door);
+  text-underline-offset: 5px;
+}
+
+/* A strip of tape. Tap a line and it's kept. */
+.tape {
+  position: relative;
+  z-index: 0;
+  margin-left: -16px;
+  padding: 9px 16px 11px;
+  font-family: var(--font-house);
+  font-weight: 700;
+  font-size: var(--text-keep);
+  line-height: var(--text-keep--line-height);
+  letter-spacing: -0.022em;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tape::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0;
+  z-index: -1;
+  background: var(--color-egg);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 320ms cubic-bezier(0.3, 0.9, 0.3, 1);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    calc(100% - 5px) 12%,
+    100% 24%,
+    calc(100% - 6px) 38%,
+    100% 52%,
+    calc(100% - 4px) 66%,
+    100% 80%,
+    calc(100% - 6px) 90%,
+    100% 100%,
+    0 100%,
+    5px 88%,
+    0 76%,
+    6px 62%,
+    0 48%,
+    4px 34%,
+    0 20%,
+    5px 9%
+  );
+}
+.tape:hover::before {
+  transform: scaleX(0.045);
+}
+.tape[aria-pressed="true"] {
+  color: var(--color-iron);
+}
+.tape[aria-pressed="true"]::before {
+  transform: none;
+}
+
+/* The slider: a painted block on a rail. */
+.rail {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 48px;
+  background: transparent;
+  cursor: pointer;
+}
+.rail::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.rail::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: currentColor;
+}
+.rail::-webkit-slider-thumb {
+  appearance: none;
+  width: 34px;
+  height: 44px;
+  margin-top: -19px;
+  border-radius: 6px;
+  background: var(--color-egg);
+}
+.rail::-moz-range-thumb {
+  width: 34px;
+  height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--color-egg);
+}
+
+/* The hallway on the Rooms page. The open door swings back on its hinge. */
+.hall {
+  display: flex;
+  height: clamp(560px, 50vw, 900px);
+  background: var(--color-iron);
+}
+.doorway {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  perspective: 1500px;
+  background: var(--color-iron);
+  transition: flex-grow 750ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.doorway[aria-expanded="true"] {
+  flex-grow: 6.2;
+  cursor: default;
+}
+.doorway:focus-visible {
+  outline: 4px solid var(--color-egg);
+  outline-offset: -8px;
+  z-index: 1;
+}
+.leaf {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 0 50%;
+  backface-visibility: hidden;
+  transition: transform 800ms cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.doorway[aria-expanded="true"] .leaf {
+  transform: rotateY(-104deg);
+  visibility: hidden;
+  transition:
+    transform 800ms cubic-bezier(0.3, 0.9, 0.3, 1),
+    visibility 0s 800ms;
+}
+.leaf::before,
+.leaf::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  border: 3px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.32;
+}
+.leaf::before {
+  top: 6%;
+  height: 62%;
+}
+.leaf::after {
+  bottom: 6%;
+  height: 20%;
+}
+.leaf b {
+  position: absolute;
+  top: 6%;
+  height: 62%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font-family: var(--font-house);
+  font-size: clamp(27px, 2.7vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.knob {
+  position: absolute;
+  top: 70%;
+  right: 7%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (hover: hover) and (width >= 961px) {
+  .doorway[aria-expanded="false"]:hover .leaf {
+    transform: rotateY(-13deg);
+  }
+}
+@media (width < 961px) {
+  .hall {
+    flex-direction: column;
+    height: 760px;
+  }
+  .doorway[aria-expanded="true"] {
+    flex-grow: 4.6;
+  }
+  .leaf {
+    transform-origin: 50% 0;
+  }
+  .doorway[aria-expanded="true"] .leaf {
+    transform: rotateX(100deg);
+  }
+  .leaf b {
+    position: static;
+    height: auto;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .leaf::before,
+  .leaf::after {
+    top: 14%;
+    bottom: 14%;
+    height: auto;
+  }
+  .leaf::before {
+    left: 4%;
+    right: 18%;
+  }
+  .leaf::after {
+    left: auto;
+    right: 4%;
+    width: 9%;
+  }
+  .knob {
+    top: calc(50% - 10px);
+    right: 14.6%;
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Until the motion script takes over, what will move is hidden. The class is only added
+   when scripts run and the visitor allows motion. */
+html.motion [data-m],
+html.motion .walks {
+  visibility: hidden;
+}
+
+/* The page stays put behind the open menu. */
+html:has(dialog.menu[open]) {
+  overflow: hidden;
+}
+dialog.menu {
+  max-width: none;
+  max-height: none;
+}
+dialog.menu::backdrop {
+  background: var(--color-door);
+}
